@@ -1,0 +1,67 @@
+query search{
+  Page(page: 1, perPage: 1) {
+    pageInfo {
+      total
+      perPage
+      currentPage
+      lastPage
+      hasNextPage
+    }
+    media(search: "jjk", type: ANIME, sort: SEARCH_MATCH) {
+      id
+      title {
+        english
+        romaji
+      }
+      format
+      characters(sort: ROLE, page: 1) {
+        edges {
+          node {
+            name {
+              full
+              native
+            }
+          }
+          voiceActors(language: JAPANESE) {
+            name {
+              full
+              native
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+query id{
+  Page(page: 1, perPage: 5) {
+    pageInfo{
+      total
+    }
+    media(id: 113415) {
+      id
+      title {
+        english
+        romaji
+      }
+      format
+      characters(sort: ROLE, page: 1) {
+        edges {
+          node {
+            name {
+              full
+              native
+            }
+          }
+          voiceActors(language: JAPANESE) {
+            name {
+              full
+              native
+            }
+          }
+        }
+      }
+    }
+  }
+}
